@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Cystinorm Comfort Plan</title>
+<title>Your Cystinorm Reversal Plan</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -186,7 +186,7 @@ h2{font-size:34px;line-height:1.2;margin:56px 0 20px}
 </main>
 <div class="mob"><div class="row"><span id="mn"></span><span id="mp"></span></div><button class="big" data-go>GET MY PLAN</button></div>
 
-<div class="ov" id="exit"><div class="ex"><h3>Before you go</h3><p>Your <b>Comfort Plan</b> is built around <b>your answers</b> and what you want to get back</p>
+<div class="ov" id="exit"><div class="ex"><h3>Before you go</h3><p>Your <b>Reversal Plan</b> is built around <b>your answers</b> and what you want to get back</p>
 <div class="xc todo" style="padding:32px 16px"><span class="tag">To replace</span><p style="margin-top:8px">Extra offer, only if there is a real one</p></div>
 <div class="inf"><i>i</i><span>Your plans, your sleep and your closeness matter. Take another look at your options.</span></div><button class="big f" id="claim" style="position:static">GOT IT</button></div></div>
 
@@ -205,7 +205,7 @@ let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cy
 const slot=t=>`<div class="slot todo">${t}</div>`;
 const card=(cls,photo,title,a,b,c,col,on,w)=>`<div class="cc ${cls}"><div class="ci">${slot(photo)}<b>${title}</b></div><div class="m"><span>Your plans</span><strong>${a}</strong></div><div class="m"><span>Peace of mind</span><strong>${b}</strong><div class="sg">${[0,1,2].map(k=>`<i${k<on?` style="background:${col}"`:''}></i>`).join('')}</div></div><div class="m"><span>Daily comfort</span><strong>${c}</strong><div class="sl"><i style="width:${w}%;background:${col}"></i><u style="left:${w}%;background:${col}"></u></div></div></div>`;
 $('#cmp').innerHTML=card('','Photo: now','Now','Built around the toilet','Always on watch','Unpredictable','#f4570f',1,35)+card('g','Photo: your goal','Your Goal','Free to say yes','At ease','Comfortable','#43a047',3,85);
-function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Comfort Plan</em> is ready!</h1>
+function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Reversal Plan</em> is ready!</h1>
 <div class="tiles"><div class="tile"><i style="background:#fde4ea"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0436b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Main pattern</span><b>${seg==='intimacy'?'After intimacy':'Keeps returning'}</b></div></div><div class="tile"><i style="background:#fdebd6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#f07a1a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
 <div class="plans">${P.map(p=>`<article class="plan" data-id="${p.id}">${p.pop?'<span class="pop">★ One month</span>':''}<div class="pin"><span class="rd"></span><div class="nm">${p.name}<small>${p.days} days · <span class="np"></span></small></div><div class="pb"><div class="pv"><sup>€</sup><b></b><sup class="ce"></sup></div><span class="pd">/per day</span></div></div></article>`).join('')}</div>
 <div class="cta"><button class="big" data-co>GET MY PLAN</button></div>

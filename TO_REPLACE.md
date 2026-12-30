@@ -30,6 +30,9 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 
 - The stress-level slider on the profile screen is a fixed example, not calculated
 
+- "Reversal Plan" suggests the supplement reverses cystitis. Get regulatory approval or rename it before launch
+- The first-screen line about sex, sleep and plans needs the same check
+
 ## Translation
 - Copy is in English, written for Italian women. Translate survey.html and plan.html, and set lang="it"
 - Old Custody Coach files in images/ are no longer used by the pages; delete them when ready
