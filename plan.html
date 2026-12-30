@@ -195,12 +195,6 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 <header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer timer (demo):</small><span class="dg todo" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
 <main class="pc">
 <div class="cmp" id="cmp"></div>
-<section class="prod" aria-label="Cystinorm food supplement">
-<div class="top2"><div class="shot"><img src="images/cy-bottle.png" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><p>Food supplement with D-mannose, cranberry and uva ursi.</p><div class="cost"><b>€39</b>a bottle, plus delivery</div></div></div>
-<ul><li><span><strong>Easy daily routine:</strong> 3 capsules a day, 10 days per bottle</span></li><li><span><strong>Pay nothing today:</strong> cash only when it arrives</span></li><li><span><strong>No subscription:</strong> one order, no repeat charges</span></li></ul>
-<button class="big" type="button" data-pick>CHOOSE YOUR PACK</button>
-<details><summary>Product information</summary><p>In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg.</p><p>Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems.</p></details>
-</section>
 <div id="b1"></div>
 <h2>Our goals</h2>
 <ul class="chk"><li>Say yes to plans without checking for a toilet first</li><li>Sleep through the night</li><li>Feel close to your partner without the worry</li><li>Get through your workday with your mind on your work</li><li>Enjoy the summer, the sea and the journey there</li><li>Feel you understand your own body again</li></ul>
@@ -225,7 +219,7 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 function track(n,p={}){(window.dataLayer=window.dataLayer||[]).push({event:n,...p});console.log('[event]',n,p)}
 const P=[{id:'b1',name:'1 BOTTLE',n:1,days:10,pop:0},{id:'b3',name:'3 BOTTLES',n:3,days:30,pop:1},{id:'b6',name:'6 BOTTLES',n:6,days:60,pop:0}];
 /* Price per bottle in euro. No multi-bottle discount until the seller confirms one. */
-const PRICE=39,D={sel:'b3'},f=n=>'€'+n.toFixed(2);
+const PRICE=39,D={sel:'b1'},f=n=>'€'+n.toFixed(2);
 const priceFor=p=>p.n*PRICE,daily=p=>priceFor(p)/p.days;
 const seg=localStorage.getItem('cystinorm_segment')||'recurrent';
 let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={closeness:'Comfort with intimacy',sleep:'Restful nights',events:'Carefree holidays',work:'Easier days',triggers:'Knowing my triggers',freedom:'A free mind'};goal=m[i[0]]||goal}}catch(e){}
@@ -234,12 +228,13 @@ const card=(cls,photo,title,a,b,c,col,on,w)=>`<div class="cc ${cls}"><div class=
 $('#cmp').innerHTML=card('','images/cy-now.jpg','Now','Built around the toilet','Always on watch','Unpredictable','#e8112d',1,35)+card('g','images/cy-goal.jpg','Your Goal','Free to say yes','At ease','Comfortable','#0fa34a',3,85);
 function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Cystitis Relief Plan</em> is ready!</h1>
 <div class="tiles"><div class="tile"><i style="background:#e9f7ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8112d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Main pattern</span><b>${seg==='intimacy'?'After intimacy':'Keeps returning'}</b></div></div><div class="tile"><i style="background:#e2f7ea"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0fa34a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#0fa34a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
-<div class="plans">${P.map(p=>`<article class="plan" data-id="${p.id}">${p.pop?'<span class="pop">★ One month</span>':''}<div class="pin"><span class="rd"></span><div class="nm">${p.name}<small>${p.days} days · <span class="np"></span></small></div><div class="pb"><div class="pv"><sup>€</sup><b></b><sup class="ce"></sup></div><span class="pd">/per day</span></div></div></article>`).join('')}</div>
-<div class="cta"><button class="big" data-co>GET MY PLAN</button></div>
-<p class="fine dsc"></p>
-<div class="psf">Pay cash when it arrives</div></div>`}
+<section class="prod" aria-label="Cystinorm food supplement">
+<div class="top2"><div class="shot"><img src="images/cy-bottle.png" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><p>Food supplement with D-mannose, cranberry and uva ursi.</p><div class="cost"><b>€39</b>a bottle, plus delivery</div></div></div>
+<ul><li><span><strong>Easy daily routine:</strong> 3 capsules a day, 10 days per bottle</span></li><li><span><strong>Pay nothing today:</strong> cash only when it arrives</span></li><li><span><strong>No subscription:</strong> one order, no repeat charges</span></li></ul>
+<button class="big" type="button" data-co>GET MY PLAN</button>
+<details><summary>Product information</summary><p>In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg.</p><p>Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems.</p></details>
+</section></div>`}
 $('#b1').outerHTML=block('plan-first');$('#b2').outerHTML=block('plan-second');
-$('#plan-first .plans').before($('.prod'));
 const sel=()=>P.find(p=>p.id===D.sel);
 function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);e.classList.toggle('sel',p.id===D.sel);const dd=daily(p).toFixed(2).split('.');e.querySelector('.np').textContent=f(priceFor(p));e.querySelector('.pv b').textContent=dd[0];e.querySelector('.ce').textContent=dd[1]});
  const p=sel();
@@ -247,7 +242,6 @@ function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);
  $('#mn').textContent=p.name;$('#mp').textContent=f(priceFor(p))}
 document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel=pl.dataset.id;paint()}
  if(e.target.closest('[data-go]'))$('#plan-first').scrollIntoView({behavior:'smooth'});
- if(e.target.closest('[data-pick]'))$('#plan-first .plans').scrollIntoView({behavior:'smooth',block:'center'});
  if(e.target.closest('[data-co]'))openCo()});
 /* Countdown: 10 minutes, persisted, survives tab changes */
 let end=+localStorage.getItem('cn_ends')||0;if(end<Date.now()-1){end=Date.now()+6e5;localStorage.setItem('cn_ends',end)}
