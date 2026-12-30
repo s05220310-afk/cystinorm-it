@@ -18,7 +18,7 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 - If this is an affiliate offer (WebVork), get network approval for your own pages
 
 ## To connect
-- Orders: the order form sends nothing
+- Orders: the order form sends nothing. It collects the phone number only; name and email come from the quiz, address on the call. Screen for red-flag symptoms on that call
 - Email and name: not stored anywhere (saveLead is empty)
 - Pixel: track() only logs. The answers are health data, so get consent and do not send them to ad platforms
 
@@ -26,7 +26,7 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 - Offer countdown and exit popup: keep only if there is a real, time-limited offer
 - Progress chart: it can read as a product result, even with the illustration note
 - "Guidance" and "plan" wording: a plan (habits guide) must really be delivered, or the wording should change
-- Have a clinician check the health check box on the order form and FAQ, and a regulatory adviser check all claims
+- Have a clinician check the health warning on the order form and FAQ, and a regulatory adviser check all claims
 
 - The stress-level slider on the profile screen is a fixed example, not calculated
 

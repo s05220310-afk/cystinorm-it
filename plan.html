@@ -202,11 +202,11 @@ const P=[{id:'b1',name:'1 BOTTLE',n:1,days:10,pop:0},{id:'b3',name:'3 BOTTLES',n
 const PRICE=39,D={sel:'b3'},f=n=>'€'+n.toFixed(2);
 const priceFor=p=>p.n*PRICE,daily=p=>priceFor(p)/p.days;
 const seg=localStorage.getItem('cystinorm_segment')||'recurrent';
-let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={triggers:'Knowing my triggers',calm:'Staying calm',events:'Holidays and events',signals:'Reading my body',closeness:'Closeness again',steadiness:'Emotional steadiness',doctor:'Doctor conversations',costs:'Wasting less money',time:'Enjoying my time'};goal=m[i[0]]||goal}}catch(e){}
+let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={closeness:'Comfort with intimacy',sleep:'Restful nights',events:'Carefree holidays',work:'Easier days',triggers:'Knowing my triggers',freedom:'A free mind'};goal=m[i[0]]||goal}}catch(e){}
 const slot=t=>`<div class="slot todo">${t}</div>`;
 const card=(cls,photo,title,a,b,c,col,on,w)=>`<div class="cc ${cls}"><div class="ci">${slot(photo)}<b>${title}</b></div><div class="m"><span>Your plans</span><strong>${a}</strong></div><div class="m"><span>Peace of mind</span><strong>${b}</strong><div class="sg">${[0,1,2].map(k=>`<i${k<on?` style="background:${col}"`:''}></i>`).join('')}</div></div><div class="m"><span>Daily comfort</span><strong>${c}</strong><div class="sl"><i style="width:${w}%;background:${col}"></i><u style="left:${w}%;background:${col}"></u></div></div></div>`;
 $('#cmp').innerHTML=card('','Photo: now','Now','Built around the toilet','Always on watch','Unpredictable','#f4570f',1,35)+card('g','Photo: your goal','Your Goal','Free to say yes','At ease','Comfortable','#43a047',3,85);
-function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Reversal Plan</em> is ready!</h1>
+function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Cystitis Reversal Plan</em> is ready!</h1>
 <div class="tiles"><div class="tile"><i style="background:#fde4ea"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0436b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Main pattern</span><b>${seg==='intimacy'?'After intimacy':'Keeps returning'}</b></div></div><div class="tile"><i style="background:#fdebd6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#f07a1a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
 <div class="plans">${P.map(p=>`<article class="plan" data-id="${p.id}">${p.pop?'<span class="pop">★ One month</span>':''}<div class="pin"><span class="rd"></span><div class="nm">${p.name}<small>${p.days} days · <span class="np"></span></small></div><div class="pb"><div class="pv"><sup>€</sup><b></b><sup class="ce"></sup></div><span class="pd">/per day</span></div></div></article>`).join('')}</div>
 <div class="cta"><button class="big" data-co>GET MY PLAN</button></div>
@@ -227,7 +227,7 @@ const left=()=>Math.max(0,Math.round((end-Date.now())/1000)),pad=n=>String(n).pa
 function tick(){const l=left(),m=pad(Math.floor(l/60)),s=pad(l%60);$('#hd').textContent=m+':'+s;$$('.mm').forEach(e=>e.textContent=m);$$('.ss').forEach(e=>e.textContent=s);const r=$('#rt');if(r)r.textContent='Demo timer '+m+':'+s}
 setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 /* FAQ */
-const FQ=[["Is this just another supplement that does nothing?","Check what is in it before you decide. <span class='tag'>To add</span> full ingredient list and daily amounts. Cystinorm is a food supplement, so results differ from woman to woman and no outcome is promised."],["What will it really cost me?","€39 a bottle. One bottle lasts 10 days at 3 capsules a day, so a month is 3 bottles, €117, plus delivery. <span class='tag'>To confirm</span>"],["Can I take it with my medicines?","Ask your pharmacist or doctor first and show them the ingredient list, especially if you are pregnant, breastfeeding or on any treatment."],["How does cash on delivery work?","You leave your details, someone calls to confirm your order and the price, and you pay the courier when the parcel arrives. <span class='tag'>To confirm</span> who calls, when, and how the parcel is packed."],["Can I use it instead of antibiotics?","No. An infection needs a doctor. Cystinorm is not a treatment, and you should never stop a prescribed medicine for it."]];
+const FQ=[["Is this just another supplement that does nothing?","Check what is in it before you decide. <span class='tag'>To add</span> full ingredient list and daily amounts. Cystinorm is a food supplement, so results differ from woman to woman and no outcome is promised."],["What will it really cost me?","€39 a bottle. One bottle lasts 10 days at 3 capsules a day, so a month is 3 bottles, €117, plus delivery. <span class='tag'>To confirm</span>"],["Can I take it with my medicines?","Ask your pharmacist or doctor first and show them the ingredient list, especially if you are pregnant, breastfeeding or on any treatment."],["How does cash on delivery work?","You leave your details, someone calls to confirm your order, the price and your address, and you pay the courier when the parcel arrives. <span class='tag'>To confirm</span> who calls, when, and how the parcel is packed."],["Can I use it instead of antibiotics?","No. An infection needs a doctor. Cystinorm is not a treatment, and you should never stop a prescribed medicine for it."]];
 $('#faq').innerHTML=FQ.map(([q,a])=>`<div class="fq"><button>${q}<span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18242b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fa"><div><p>${a}</p></div></div></div>`).join('');
 $$('.fq>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
 const RV=[1,2,3];
@@ -241,7 +241,7 @@ $('#claim').onclick=()=>{$('#exit').classList.remove('show');$('#plan-first').sc
 /* Checkout overlay: cash on delivery */
 function openCo(){track('checkout_start',{planId:D.sel});co();$('#co').classList.add('show');document.body.style.overflow='hidden'}
 function closeCo(){$('#co').classList.remove('show');document.body.style.overflow=''}
-const FIELDS=[['name','Full name','name','text'],['phone','Mobile number','tel','tel'],['street','Street and house number','street-address','text'],['city','City','address-level2','text'],['zip','Postcode (CAP)','postal-code','text'],['prov','Province','address-level1','text']];
+const FIELDS=[['phone','Mobile number','tel','tel']];
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
 <div class="res"><span id="rt"></span></div>
@@ -249,14 +249,12 @@ function co(){const p=sel(),t=f(priceFor(p));
 <form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><span>${t}</span></div><div class="r"><span>Delivery</span><span class="tag">cost to add</span></div><hr>
 <div class="tt"><span>Pay on delivery</span><span>${t}</span></div><div class="sv">+ delivery</div>
 ${FIELDS.map(([id,l,ac,ty])=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${ty}" autocomplete="${ac}" required></div>`).join('')}
-<label class="safe"><input type="checkbox" id="safe"><span>None of these apply to me: under 18, pregnant or possibly pregnant, fever, back or side pain, blood in urine, symptoms lasting over 2 to 3 days or getting worse, diabetes, kidney disease, weak immunity, a catheter, unusual discharge or a possible sexually transmitted infection. If any do, please see a doctor first.</span></label>
 <button class="pay" type="submit">CONFIRM ORDER</button><p id="payerr" role="alert"></p>
-<p class="fine">You pay nothing now. We will call you to confirm the order. By confirming you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></form>`;
+<p class="fine">Under 18, pregnant, or with fever, back pain or blood in your urine? See a doctor before ordering.</p><p class="fine">You pay nothing now. We will call you to confirm the order and take your address. By confirming you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></form>`;
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}
-  if(!$('#safe').checked){$('#payerr').textContent='Please tick the health check box. If any of those apply, see a doctor first.';return}
-  /* TODO: send the order to the seller's order system here. */
+  /* TODO: send {name, email, phone, planId} to the seller's order system here. Name: localStorage cystinorm_name. Email: sessionStorage cystinorm:email. */
   track('checkout_continue',{planId:D.sel});$('#payerr').textContent='Demo only: no order was sent.'}}
 paint();tick();
 </script></body></html>
