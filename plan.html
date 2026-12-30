@@ -181,11 +181,26 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 #rv .rv{background:#1f4e6b;color:#ffffff;border:0;border-radius:24px;padding:18px;margin-top:12px}#rv .rv p,#rv .rv small{color:#dcebf0}#rv .rv .st{color:#0a9a45}
 /* reassurance: green */
 .gu{background:#e2f7ea}.gu p{background:#f4fbf6}
+/* product card */
+.prod{margin:24px 0 8px;background:#fff;border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 6px 18px #14261b14;padding:18px;text-align:left}
+.prod .top2{display:grid;grid-template-columns:38% 1fr;gap:14px;align-items:center}
+.prod .shot{background:var(--card);border-radius:var(--r);padding:12px 6px}.prod .shot img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain}
+.prod h3{font-size:22px;line-height:1.2;margin:0 0 8px;color:var(--fg)}.prod .top2 p{font-size:14px;line-height:1.4;color:var(--body);margin:0}
+.prod .cost{margin-top:12px;font-size:13px;color:var(--body)}.prod .cost b{display:block;font-size:34px;line-height:1.1;color:var(--fg)}
+.prod ul{list-style:none;padding:0;margin:14px 0}.prod li{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--fg)}
+.prod li::before{content:"✓";color:var(--green);font-weight:800}
+.prod details{margin-top:14px;font-size:14px;line-height:1.5;color:var(--body)}.prod summary{cursor:pointer;font-weight:700;color:var(--fg);text-align:center}
 </style></head>
 <body>
 <header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer timer (demo):</small><span class="dg todo" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
 <main class="pc">
 <div class="cmp" id="cmp"></div>
+<section class="prod" aria-label="Cystinorm food supplement">
+<div class="top2"><div class="shot"><img src="images/cy-bottle.png" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><p>Food supplement with D-mannose, cranberry and uva ursi.</p><div class="cost"><b>€39</b>a bottle, plus delivery</div></div></div>
+<ul><li>30 capsules a bottle, 3 a day (10 days)</li><li>Pay cash when it arrives</li><li>One-off order, no subscription</li></ul>
+<button class="big" type="button" data-pick>CHOOSE YOUR PACK</button>
+<details><summary>Product information</summary><p>In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg.</p><p>Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems.</p></details>
+</section>
 <div id="b1"></div>
 <h2>Our goals</h2>
 <ul class="chk"><li>Say yes to plans without checking for a toilet first</li><li>Sleep through the night</li><li>Feel close to your partner without the worry</li><li>Get through your workday with your mind on your work</li><li>Enjoy the summer, the sea and the journey there</li><li>Feel you understand your own body again</li></ul>
@@ -231,6 +246,7 @@ function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);
  $('#mn').textContent=p.name;$('#mp').textContent=f(priceFor(p))}
 document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel=pl.dataset.id;paint()}
  if(e.target.closest('[data-go]'))$('#plan-first').scrollIntoView({behavior:'smooth'});
+ if(e.target.closest('[data-pick]'))$('#plan-first .plans').scrollIntoView({behavior:'smooth',block:'center'});
  if(e.target.closest('[data-co]'))openCo()});
 /* Countdown: 10 minutes, persisted, survives tab changes */
 let end=+localStorage.getItem('cn_ends')||0;if(end<Date.now()-1){end=Date.now()+6e5;localStorage.setItem('cn_ends',end)}
