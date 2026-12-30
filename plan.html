@@ -167,6 +167,7 @@ h2{font-size:34px;line-height:1.2;margin:56px 0 20px}
 .wordmark{font-weight:700;font-size:26px;letter-spacing:-.02em}
 .ci .slot{position:absolute;inset:0;display:grid;place-items:center;color:var(--body);font-size:13px}
 .ck .fld input{width:100%}.pbtn{white-space:nowrap}@media(max-width:479px){.wordmark{font-size:20px}.dg{font-size:24px}.top .pbtn{padding:0 14px;font-size:14px}.top .pc{padding:0 12px}}.tile b{white-space:normal!important}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.demo{text-align:center;margin-top:12px;color:var(--err);font-weight:600}
+.ck label.safe{display:flex;gap:10px;font-size:14px;line-height:1.45;margin:0 0 14px}.ck .safe input{flex:none;width:22px;height:22px}
 </style></head>
 <body>
 <header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer timer (demo):</small><span class="dg todo" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
@@ -201,7 +202,7 @@ const P=[{id:'b1',name:'1 BOTTLE',n:1,days:10,pop:0},{id:'b3',name:'3 BOTTLES',n
 const PRICE=39,D={sel:'b3'},f=n=>'€'+n.toFixed(2);
 const priceFor=p=>p.n*PRICE,daily=p=>priceFor(p)/p.days;
 const seg=localStorage.getItem('cystinorm_segment')||'recurrent';
-let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={holidays:'Plans without worry',intimacy:'Relaxed intimacy',sleep:'Restful nights',work:'Easier workdays',comfort:'Daily comfort',triggers:'Knowing my triggers',routine:'A simple routine',heard:'Feeling informed',freedom:'A free mind'};goal=m[i[0]]||goal}}catch(e){}
+let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={triggers:'Knowing my triggers',calm:'Staying calm',events:'Holidays and events',signals:'Reading my body',closeness:'Closeness again',steadiness:'Emotional steadiness',doctor:'Doctor conversations',costs:'Wasting less money',time:'Enjoying my time'};goal=m[i[0]]||goal}}catch(e){}
 const slot=t=>`<div class="slot todo">${t}</div>`;
 const card=(cls,photo,title,a,b,c,col,on,w)=>`<div class="cc ${cls}"><div class="ci">${slot(photo)}<b>${title}</b></div><div class="m"><span>Your plans</span><strong>${a}</strong></div><div class="m"><span>Peace of mind</span><strong>${b}</strong><div class="sg">${[0,1,2].map(k=>`<i${k<on?` style="background:${col}"`:''}></i>`).join('')}</div></div><div class="m"><span>Daily comfort</span><strong>${c}</strong><div class="sl"><i style="width:${w}%;background:${col}"></i><u style="left:${w}%;background:${col}"></u></div></div></div>`;
 $('#cmp').innerHTML=card('','Photo: now','Now','Built around the toilet','Always on watch','Unpredictable','#f4570f',1,35)+card('g','Photo: your goal','Your Goal','Free to say yes','At ease','Comfortable','#43a047',3,85);
@@ -248,11 +249,13 @@ function co(){const p=sel(),t=f(priceFor(p));
 <form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><span>${t}</span></div><div class="r"><span>Delivery</span><span class="tag">cost to add</span></div><hr>
 <div class="tt"><span>Pay on delivery</span><span>${t}</span></div><div class="sv">+ delivery</div>
 ${FIELDS.map(([id,l,ac,ty])=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${ty}" autocomplete="${ac}" required></div>`).join('')}
+<label class="safe"><input type="checkbox" id="safe"><span>None of these apply to me: under 18, pregnant or possibly pregnant, fever, back or side pain, blood in urine, symptoms lasting over 2 to 3 days or getting worse, diabetes, kidney disease, weak immunity, a catheter, unusual discharge or a possible sexually transmitted infection. If any do, please see a doctor first.</span></label>
 <button class="pay" type="submit">CONFIRM ORDER</button><p id="payerr" role="alert"></p>
 <p class="fine">You pay nothing now. We will call you to confirm the order. By confirming you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></form>`;
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}
+  if(!$('#safe').checked){$('#payerr').textContent='Please tick the health check box. If any of those apply, see a doctor first.';return}
   /* TODO: send the order to the seller's order system here. */
   track('checkout_continue',{planId:D.sel});$('#payerr').textContent='Demo only: no order was sent.'}}
 paint();tick();

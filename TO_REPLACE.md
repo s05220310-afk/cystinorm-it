@@ -26,7 +26,7 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 - Offer countdown and exit popup: keep only if there is a real, time-limited offer
 - Progress chart: it can read as a product result, even with the illustration note
 - "Guidance" and "plan" wording: a plan (habits guide) must really be delivered, or the wording should change
-- Have a clinician check the safety screen and FAQ, and a regulatory adviser check all claims
+- Have a clinician check the health check box on the order form and FAQ, and a regulatory adviser check all claims
 
 - The stress-level slider on the profile screen is a fixed example, not calculated
 
