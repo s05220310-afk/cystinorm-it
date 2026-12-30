@@ -234,7 +234,7 @@ function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Cystitis Reli
 <div class="tiles"><div class="tile"><i style="background:#e9f7ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8112d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Main pattern</span><b>${seg==='intimacy'?'After intimacy':'Keeps returning'}</b></div></div><div class="tile"><i style="background:#e2f7ea"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0fa34a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#0fa34a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
 <section class="prod" aria-label="Cystinorm food supplement">
 <div class="top2"><div class="shot"><img src="images/cy-bottle.png" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><div class="cost"><span class="off">50% OFF</span><s>€78</s><b>€39</b>a bottle, plus delivery</div></div></div>
-<ul><li><span><strong>Easy daily routine:</strong> 3 capsules a day, 10 days per bottle</span></li><li><span><strong>Pay nothing today:</strong> cash only when it arrives</span></li><li><span><strong>No subscription:</strong> one order, no repeat charges</span></li></ul>
+<ul><li><span><strong>Five active ingredients:</strong> all listed below, nothing hidden</span></li><li><span><strong>Pay nothing today:</strong> cash only when it arrives</span></li><li><span><strong>No subscription:</strong> one order, no repeat charges</span></li></ul>
 <button class="big" type="button" data-co>GET MY PLAN</button>
 <details><summary>Product information</summary><p>In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg.</p><p>Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems.</p></details>
 </section></div>`}
@@ -267,12 +267,12 @@ const FIELDS=[['phone','Mobile number','tel','tel']];
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
 <div class="res"><span id="rt"></span></div>
-<h2 class="jn">Get your <em>plans, sleep and closeness</em> back on your side</h2>
+<h2 class="jn">Ready to feel <em>like yourself</em> again?</h2>
 <form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><s>${f(p.n*78)}</s></div><div class="r red"><span>50% discount</span><span>−${t}</span></div><hr>
 <div class="tt"><span>Pay on delivery</span><span><s>${f(p.n*78)}</s> ${t}</span></div><div class="sv">You save ${t} (50% off)</div>
 ${FIELDS.map(([id,l,ac,ty])=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${ty}" autocomplete="${ac}" required></div>`).join('')}
 <button class="pay" type="submit">CONFIRM ORDER</button><p id="payerr" role="alert"></p>
-<p class="fine">Under 18, pregnant, or with fever, back pain or blood in your urine? See a doctor before ordering.</p><p class="fine">You pay nothing now. We will call you to confirm the order, delivery cost and address. By confirming you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></form>`;
+<p class="fine">You pay nothing now. We will call you to confirm the order, delivery cost and address. By confirming you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></form>`;
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}

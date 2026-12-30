@@ -173,7 +173,7 @@ h1 em,.jh em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a45}
 .hq .strip{margin:6px 0 0;color:var(--fg)}
 /* loading screen: spinner and checklist */
 .ld{text-align:center;padding:10px 0 24px}.spin{position:relative;width:160px;margin:0 auto}.spin svg{display:block;width:100%}
-.spin #arc{fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round}.spin .dot{fill:#cfe8d8;transform-box:fill-box;transform-origin:center;transition:fill .3s}
+.spin #arc{fill:none;stroke:#d81b60;stroke-width:8;stroke-linecap:round}.spin .dot{fill:#cfe8d8;transform-box:fill-box;transform-origin:center;transition:fill .3s}
 .spin .dot.on{fill:var(--green);animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.45)}}
 .spin .dot:nth-of-type(odd){animation-delay:.6s}.spin b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--fg)}
 .ld h1{font-weight:500;font-size:28px;margin-top:14px;min-height:36px}.ld p{font-size:17px;font-weight:600;line-height:1.4;margin-top:14px;min-height:72px}.ld p small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
@@ -238,7 +238,7 @@ case 'multi':return `<h1 class="qh">${s.h}</h1><p class="sub">${s.sub}</p><div c
  case 'agree':return `<h1 class="ah">“${s.h}”</h1><p class="lead2">Do you agree with the following statement?</p><div class="afix"><div><div class="apanel">${[-2,-1,0,1,2].map(v=>`<button data-v="${v}" class="${a===v?'on':''}" aria-label="${['Strongly disagree','Disagree','Not sure','Agree','Strongly agree'][v+2]}">${face(v)}</button>`).join('')}</div><div class="alab"><span>Strongly disagree</span><span>Strongly agree</span></div></div></div>`;
 case 'proof':return `<h1 class="qh">Placeholder page</h1><div class="slot todo" style="min-height:320px;margin-top:24px">New content to go here</div>${fixbtn('Continue')}`;
  case 'email':return `<h1 class="eh">${hl('Enter your email to see your personal plan','plan')}</h1><input class="em" type="email" id="in" placeholder="Email" autocomplete="email"><p class="priv"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1.2" y="6.2" width="11.6" height="8.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 6.2V4.6a3.2 3.2 0 0 1 6.4 0v1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="10.5" r="1" fill="currentColor"/></svg><span>We respect your privacy and are committed to protecting your personal data. Your data will be processed according to our <a href="privacy.html">Privacy policy</a>.</span></p><div class="err" id="er"></div><button class="btn" id="nx" style="margin-top:10px">Continue</button>`;
-case 'name':return `<h1>${hl("What's your first name?",'first name')}</h1><input type="text" id="in" placeholder="First name" autocomplete="given-name" value="${localStorage.getItem('cystinorm_name')||''}"><div class="err" id="er"></div><button class="btn" id="nx">Continue</button>`;
+case 'name':return `<h1>${hl("What's your name?",'name')}</h1><input type="text" id="in" placeholder="Name" autocomplete="given-name" value="${localStorage.getItem('cystinorm_name')||''}"><div class="err" id="er"></div><button class="btn" id="nx">Continue</button>`;
 case 'profile':{const a=S.a,pick=id=>(a[id]||[]).filter(v=>v!=='none');
  const ag=Object.keys(a).filter(k=>/^q\d+$/.test(k)),yes=ag.filter(k=>a[k]>0).length;
  const R=[['Symptoms',pick('physical').length,5],['Daily life',pick('situations').length,6],['Peace of mind',pick('mental').length,5],['Statements you agreed with',yes,ag.length||1]];
@@ -262,7 +262,7 @@ function bind(s){const A=a=>document.querySelectorAll(a),nx=$('#nx');
  if(['info','logos','expert','proof','profile','quotes','hear','compare'].includes(s.t)){nx.onclick=()=>{if(s.t==='info')track('SurveyProgress',{step:3,total_steps:sl.length,percent_complete:6});next()}}
  if(s.t==='email'){const f=()=>{const v=$('#in').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#er').textContent='Please enter a valid email address';return}
   S.email=v;try{sessionStorage.setItem('cystinorm:email',v)}catch(x){}next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
- if(s.t==='name'){const f=()=>{const v=$('#in').value.trim();if(!v){$('#er').textContent='Please enter your first name';return}
+ if(s.t==='name'){const f=()=>{const v=$('#in').value.trim();if(!v){$('#er').textContent='Please enter your name';return}
   localStorage.setItem('cystinorm_name',v);ans('name',v);track('capture_complete',{slideId:'name'});saveLead(v);next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
  if(s.t==='chart')nx.onclick=()=>{track('SurveyProgress',{step:sl.length,total_steps:sl.length,percent_complete:100});sessionStorage.setItem('cystinorm:survey',JSON.stringify({a:S.a,g:S.g}));location.href='plan.html'+location.search};
  if(s.t==='loading')runLoading();
