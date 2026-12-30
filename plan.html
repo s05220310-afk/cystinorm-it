@@ -239,6 +239,7 @@ function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Cystitis Reli
 <p class="fine dsc"></p>
 <div class="psf">Pay cash when it arrives</div></div>`}
 $('#b1').outerHTML=block('plan-first');$('#b2').outerHTML=block('plan-second');
+$('#plan-first .plans').before($('.prod'));
 const sel=()=>P.find(p=>p.id===D.sel);
 function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);e.classList.toggle('sel',p.id===D.sel);const dd=daily(p).toFixed(2).split('.');e.querySelector('.np').textContent=f(priceFor(p));e.querySelector('.pv b').textContent=dd[0];e.querySelector('.ce').textContent=dd[1]});
  const p=sel();
