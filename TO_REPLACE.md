@@ -12,6 +12,8 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 - Seller's legal name, address, VAT number, contact email
 - terms.html, privacy.html, cookies.html (linked, but they do not exist yet)
 
+- Start screen rating and customer number, mid-quiz quotes, ingredient figures, outcome percentages (00%), doctor, guarantee days, comparison table
+
 ## To confirm
 - EUR 39 a bottle, 30 capsules, 3 a day (10 days per bottle), no multi-bottle discount
 - Cash on delivery (assumed)
