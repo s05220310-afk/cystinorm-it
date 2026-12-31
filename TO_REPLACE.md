@@ -5,7 +5,8 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 ## Real material to add
 - Product photos, welcome image, two start-screen photos, "now" and "goal" photos, profile header image
 - Press logos (6) and research sources or logos (3)
-- Expert name, qualification, photo, and their consent
+- Expert name, qualification, photo, their own words and their consent (quality screen)
+- Proof of GMP, ISO and Developed in Switzerland claims (quality screen), and the Swiss mountain picture
 - Customer quotes, customer number and reviews
 - Full ingredient list with daily amounts, and Ministry of Health notification
 - Delivery cost, return and refund terms, parcel packaging, who calls and when
