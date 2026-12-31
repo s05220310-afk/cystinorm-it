@@ -198,7 +198,7 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 .ck .fld input::placeholder{color:#9aa5a0;opacity:1}
 </style></head>
 <body>
-<header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer timer (demo):</small><span class="dg todo" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
+<header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer Expires In:</small><span class="dg" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
 <main class="pc">
 <div class="cmp" id="cmp"></div>
 <div id="b1"></div>
@@ -249,10 +249,10 @@ function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);
 document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel=pl.dataset.id;paint()}
  if(e.target.closest('[data-go]'))$('#plan-first').scrollIntoView({behavior:'smooth'});
  if(e.target.closest('[data-co]'))openCo()});
-/* Countdown: 10 minutes, persisted, survives tab changes */
-let end=+localStorage.getItem('cn_ends')||0;if(end<Date.now()-1){end=Date.now()+6e5;localStorage.setItem('cn_ends',end)}
+/* Countdown: 10 minutes from the first visit, then stays at 00:00. The call centre decides if the price still applies. */
+let end=+localStorage.getItem('cn_offer_end')||0;if(!end){end=Date.now()+6e5;localStorage.setItem('cn_offer_end',end)}
 const left=()=>Math.max(0,Math.round((end-Date.now())/1000)),pad=n=>String(n).padStart(2,'0');
-function tick(){const l=left(),m=pad(Math.floor(l/60)),s=pad(l%60);$('#hd').textContent=m+':'+s;$$('.mm').forEach(e=>e.textContent=m);$$('.ss').forEach(e=>e.textContent=s);const r=$('#rt');if(r)r.textContent='Demo timer '+m+':'+s}
+function tick(){const l=left(),m=pad(Math.floor(l/60)),s=pad(l%60);$('#hd').textContent=m+':'+s;$$('.mm').forEach(e=>e.textContent=m);$$('.ss').forEach(e=>e.textContent=s);const r=$('#rt');if(r)r.textContent='Offer Expires In: '+m+':'+s}
 setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 /* FAQ */
 const FQ=[["Is this just another supplement that does nothing?","Check what is in it before you decide. In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg. Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems. Cystinorm is a food supplement, so results differ from woman to woman and no outcome is promised."],["What will it really cost me?","€39 a bottle. One bottle lasts 10 days at 3 capsules a day, so a month is 3 bottles, €117, plus delivery. <span class='tag'>To confirm</span>"],["Can I take it with my medicines?","Ask your pharmacist or doctor first and show them the ingredient list, especially if you are pregnant, breastfeeding or on any treatment."],["How does cash on delivery work?","You leave your details, someone calls to confirm your order, the price and your address, and you pay the courier when the parcel arrives. <span class='tag'>To confirm</span> who calls, when, and how the parcel is packed."],["Can I use it instead of antibiotics?","No. An infection needs a doctor. Cystinorm is not a treatment, and you should never stop a prescribed medicine for it."]];
@@ -282,7 +282,7 @@ ${FIELDS.map(([id,l,ac,ty,ph])=>`<div class="fld"><label for="${id}"><svg width=
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}
-  /* TODO: send {name, email, phone, planId} to the seller's order system here. Name: localStorage cystinorm_name. Email: sessionStorage cystinorm:email. */
+  /* TODO: send {name, email, phone, planId, offerExpired: left()===0, offerEndsAt: end} to the seller's order system here. Name: localStorage cystinorm_name. Email: sessionStorage cystinorm:email. */
   track('checkout_continue',{planId:D.sel});$('#payerr').textContent='Demo only: no order was sent.'}}
 paint();tick();
 </script></body></html>
