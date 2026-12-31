@@ -184,6 +184,16 @@ h1 em,.jh em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a45}
 /* age buttons match the first card; pink progress bar */
 .age .opt{background:var(--green);color:#fff}.age .opt .ind{width:auto;height:auto;background:none;box-shadow:none;border:0;font-size:22px;line-height:1}.age .opt .ind::after{content:"›"}.age .opt.on{background:#076c30}
 .bar i{background:#d81b60}
+/* ingredients and join screens */
+.ing{background:var(--card);border-radius:var(--rl);padding:18px 20px;margin-top:12px;box-shadow:0 4px 14px #14261b12}
+.ih{display:flex;align-items:center;justify-content:space-between;gap:12px}.ih h2{margin:0;text-align:left;font-size:20px}
+.ih .big{line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.ih .big small{font-size:18px}
+.ing>b{display:block;margin-top:8px;font-size:16px;line-height:1.35}.ing>p{margin-top:4px;font-size:15px;line-height:1.5;color:var(--body)}
+.qm .mq div{gap:0;align-items:stretch;animation-duration:44s}.qm .mq.r div{animation-duration:50s}
+.qm figure{width:264px;margin:0 12px 0 0;background:#dcedea;border-radius:var(--rl);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.qm blockquote{margin:0;font-size:15px;line-height:1.5}.qm figcaption{font-size:14px;font-weight:700}
+.qm .mq:hover div,.qm .mq:active div{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.qm .mq{-webkit-mask-image:none;mask-image:none}.qm .mq div{width:auto;flex-direction:column;gap:12px}.qm figure{width:auto;margin:0}.qm .dup{display:none}}
 </style></head>
 <body><div class="col"><div id="app"></div></div>
 <script>
@@ -211,7 +221,7 @@ const sl=[
 {id:"feel",...M("How do you want to feel?",[["Calm", "🌿", "calm"], ["Prepared", "🛡️", "prepared"], ["Clear-headed", "💡", "clear"], ["In control", "🧭", "control"], ["Confident getting close", "❤️", "confident"], ["Hopeful", "🌅", "hopeful"]])},
 {id:'triggerKnowledge',t:'isel',h:'Do you know why it keeps coming back?',o:[['Nothing at all','🚫','none'],['Not that much','🤔','little'],['A lot','📘','lot']]},
 {id:'referred',t:'isel',h:'Did a doctor or pharmacist send you?',o:[['Yes','✅','yes'],['No','❌','no']]},
-{id:'proof',t:'proof'},{id:'name',t:'name'},{id:'profile',t:'profile'},{id:'loading',t:'loading'}];
+{id:'ingredients',t:'ingredients'},{id:'join',t:'join'},{id:'name',t:'name'},{id:'profile',t:'profile'},{id:'loading',t:'loading'}];
 let c=0;sl.forEach(s=>{if(['agree','isel','multi'].includes(s.t))s.c=++c});const TOT=c;
 const go=f=>{app.classList.add('x');setTimeout(()=>{f();app.classList.remove('x');render()},100)};
 const next=()=>go(()=>{H.push(S.i);S.i++});
@@ -236,7 +246,10 @@ case 'multi':return `<h1 class="qh">${s.h}</h1><p class="sub">${s.sub}</p><div c
  case 'hear':return `<h1 class="qh">We hear you. You are not alone in this.</h1>${[['It is not in your head.','The burning, the urgency and the dread are real. You deserve to be believed.'],['You are far from the only one.','So many women live with flare-ups that keep coming back, and suffer in silence.'],['You can start taking back control.','Spotting what comes before a bad day is your first step. You can take it today.']].map((x,i)=>`<div class="mc"><img class="th" src="images/cy-hear-${i+1}.jpg" alt=""><div><b>${x[0]}</b><p>${x[1]}</p></div></div>`).join('')}${fixbtn('Continue')}`;
  case 'info':return `<img class="hero" src="images/cy-welcome.jpg" alt=""><h2 class="wh">We're glad you're here</h2><div class="wb"><p>So many women know that first warning twinge and the sinking thought: not again. This short quiz helps you spot your patterns and see what may help. It takes about 3 minutes.</p><p style="font-size:12px">This is not a medical diagnosis.</p></div>${fixbtn('Continue')}`;
  case 'agree':return `<h1 class="ah">“${s.h}”</h1><p class="lead2">Do you agree with the following statement?</p><div class="afix"><div><div class="apanel">${[-2,-1,0,1,2].map(v=>`<button data-v="${v}" class="${a===v?'on':''}" aria-label="${['Strongly disagree','Disagree','Not sure','Agree','Strongly agree'][v+2]}">${face(v)}</button>`).join('')}</div><div class="alab"><span>Strongly disagree</span><span>Strongly agree</span></div></div></div>`;
-case 'proof':return `<h1 class="qh">Placeholder page</h1><div class="slot todo" style="min-height:320px;margin-top:24px">New content to go here</div>${fixbtn('Continue')}`;
+case 'ingredients':return `<h1 class="qh">The magic three</h1><p class="sub">Built for your urinary tract</p>${[['Cranberry',300,'Keeps your urinary tract working as it should.','A daily dose of 4:1 berry extract to support urinary tract function.'],['Uva ursi',300,'Gets things flowing.','Bearberry leaf extract supports urinary tract function and the drainage of body fluids.'],['Punarnava',120,'An Ayurvedic classic.','Traditionally used in Ayurveda to promote urine flow, ease fluid retention and support the kidneys and urinary system.']].map(([n,d,t,x])=>`<div class="ing"><div class="ih"><h2>${n}</h2><p class="big">${d}<small> mg</small></p></div><b>${t}</b><p>${x}</p></div>`).join('')}${fixbtn('Continue')}`;
+ case 'join':{const T=[[['Before every trip I was checking where the toilets were. I wanted something simple to pack and a routine I could stick to.','Giulia',32],['I had started making excuses at bedtime. Reading that other women worry about this too made it easier to talk to my partner.','Francesca',29]],[['I plan my workday around meetings. I liked seeing exactly what is in the capsules and how much.','Elena',41],['My test was clear and I still felt unheard. These questions helped me write down what to ask my doctor.','Paola',54]]];
+  const q=([t,n,g],dup)=>`<figure${dup?' aria-hidden="true" class="dup"':''}><blockquote>“${t}”</blockquote><figcaption>${n}, ${g}</figcaption></figure>`;
+  return `<div class="mqs qm">${T.map((r,k)=>`<div class="mq${k?' r':''}"><div>${r.map(x=>q(x)).join('')}${r.map(x=>q(x,1)).join('')}</div></div>`).join('')}</div><h1 class="jh">${hl('Join [NUMBER] Italian women','[NUMBER]')}</h1><p class="jsub">Become part of a growing community of women across Italy who want to feel at ease again.</p>${fixbtn('Continue')}`}
  case 'email':return `<h1 class="eh">${hl('Enter your email to see your personal plan','plan')}</h1><input class="em" type="email" id="in" placeholder="Email" autocomplete="email"><p class="priv"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1.2" y="6.2" width="11.6" height="8.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 6.2V4.6a3.2 3.2 0 0 1 6.4 0v1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="10.5" r="1" fill="currentColor"/></svg><span>We respect your privacy and are committed to protecting your personal data. Your data will be processed according to our <a href="privacy.html">Privacy policy</a>.</span></p><div class="err" id="er"></div><button class="btn" id="nx" style="margin-top:10px">Continue</button>`;
 case 'name':return `<h1>${hl("What's your name?",'name')}</h1><input type="text" id="in" placeholder="Name" autocomplete="given-name" value="${localStorage.getItem('cystinorm_name')||''}"><div class="err" id="er"></div><button class="btn" id="nx">Continue</button>`;
 case 'profile':{const a=S.a,pick=id=>(a[id]||[]).filter(v=>v!=='none');
@@ -259,7 +272,7 @@ function bind(s){const A=a=>document.querySelectorAll(a),nx=$('#nx');
   l=v==='none'?(l.includes('none')?[]:['none']):l.includes(v)?l.filter(x=>x!==v):[...l.filter(x=>x!=='none'),v];
   S.a[s.id]=l;ans(s.id,l);A('.opt').forEach(o=>o.classList.toggle('on',l.includes(o.dataset.v)));nx.disabled=!l.length});
   nx.onclick=()=>{track('SurveyProgress',{step:S.i+1,total_steps:sl.length,percent_complete:Math.round((S.i+1)/sl.length*100)});next()}}
- if(['info','logos','expert','proof','profile','quotes','hear','compare'].includes(s.t)){nx.onclick=()=>{if(s.t==='info')track('SurveyProgress',{step:3,total_steps:sl.length,percent_complete:6});next()}}
+ if(['info','logos','expert','ingredients','join','profile','quotes','hear','compare'].includes(s.t)){nx.onclick=()=>{if(s.t==='info')track('SurveyProgress',{step:3,total_steps:sl.length,percent_complete:6});next()}}
  if(s.t==='email'){const f=()=>{const v=$('#in').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#er').textContent='Please enter a valid email address';return}
   S.email=v;try{sessionStorage.setItem('cystinorm:email',v)}catch(x){}next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
  if(s.t==='name'){const f=()=>{const v=$('#in').value.trim();if(!v){$('#er').textContent='Please enter your name';return}
