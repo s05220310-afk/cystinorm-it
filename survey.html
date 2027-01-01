@@ -259,6 +259,11 @@ body:has(.join-community),body:has(.join-community) .col{background:var(--bg)}bo
 /* faint cranberry backdrop, research screen only */
 body:has(.research-page)::before{content:"";position:fixed;inset:0 0 88px;max-width:480px;margin:0 auto;background:url("images/cy-research.jpg") center/100% 100% no-repeat;opacity:.3;z-index:-1;pointer-events:none}
 body:has(.research-page) .col{background:transparent}.research-page .research-disclaimer,.research-page .research-intro{text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 12px #fff}
+/* front page choice buttons read as tappable */
+.hb.face{padding:8px;background:#fff;border:1px solid #d9dfdc;border-radius:22px;box-shadow:0 2px 0 #d9dfdc,0 8px 18px #14261b1f;transition:transform .12s,box-shadow .12s}
+.hb.face img{border-radius:15px}
+.hb.face:hover{transform:translateY(-2px);box-shadow:0 2px 0 #d9dfdc,0 12px 22px #14261b29}
+.hb.face:active{transform:translateY(2px);box-shadow:0 0 0 #d9dfdc,0 3px 8px #14261b1f}
 </style></head>
 <body><div class="col"><div id="app"></div></div>
 <script>
