@@ -266,6 +266,9 @@ body:has(.join-community),body:has(.join-community) .col{background:var(--bg)}bo
 .research-page .research-logo{flex-direction:row;justify-content:center;gap:14px;min-height:76px;background:#fff;border-radius:14px;box-shadow:none;color:#12324f;font:700 17px/1.2 Georgia,'Times New Roman',serif}
 .research-page .research-logo img{height:52px;width:auto;flex:none}.research-page .research-logo img.wide{height:auto;width:100%;max-width:260px}
 .research-page h1{color:#12324f}.research-page .research-footnotes{background:#eaf3fa}.research-page .research-footnotes a{color:#14558f}
+/* research logos share one emblem column and one text edge */
+.research-page .research-logo{justify-content:flex-start;gap:8px;padding:10px 0 10px max(10px,calc(50% - 130px))}
+.research-page .research-logo img{width:52px;height:52px;object-fit:contain}.research-page .research-logo img.wide{width:260px;max-width:calc(100% - 10px);height:auto}
 </style></head>
 <body><div class="col"><div id="app"></div></div>
 <script>
