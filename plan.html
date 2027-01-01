@@ -192,7 +192,8 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 #rv .rv i{position:relative;display:grid;place-items:center;font:600 28px 'Figtree',sans-serif;color:#1f4e6b}#rv .rv i img{position:absolute;inset:0}
 .ck .fld input::placeholder{color:#9aa5a0;opacity:1}
 .ingredient-divider{display:flex;align-items:center;gap:12px;margin:28px 0 8px;color:var(--body);font-size:12px;text-align:center}.ingredient-divider span{height:1px;background:var(--border);flex:1}.ingredient-divider b{font-weight:600;white-space:nowrap}
-</style></head>
+</style><script src="lead-config.js"></script>
+</head>
 <body>
 <header class="top"><div class="pc"><span class="wordmark">Cystinorm</span><div class="tw"><small class="brand">Offer Expires In:</small><span class="dg" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
 <main class="pc">
@@ -282,7 +283,8 @@ ${FIELDS.map(([id,l,ac,ty,ph])=>`<div class="fld"><label for="${id}"><svg width=
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}
-  /* TODO: send {name, email, phone, planId, offerExpired: left()===0, offerEndsAt: end} to the seller's order system here. Name: localStorage cystinorm_name. Email: sessionStorage cystinorm:email. */
-  track('checkout_continue',{planId:D.sel});$('#payerr').textContent='Demo only: no order was sent.'}}
+  if(!window.LeadRouter){$('#payerr').textContent='Demo only: no order was sent.';return}
+  const btn=$('#order .pay');btn.disabled=true;$('#payerr').textContent='';track('checkout_continue',{planId:D.sel});
+  LeadRouter.send({name:localStorage.getItem('cystinorm_name')||'',phone:$('#phone').value}).then(()=>{location.href='thanks.html'}).catch(err=>{btn.disabled=false;$('#payerr').textContent=err.message==='bad_phone'?'Please check your phone number.':'Sorry, that did not go through. Please try again.'})}}
 paint();tick();
 </script></body></html>
