@@ -278,6 +278,8 @@ $('#rv').innerHTML=RV.map(([h,t,n,c])=>`<div class="rv"><i>${n[0]}<img src="imag
 function openCo(){track('checkout_start',{planId:D.sel});co();$('#co').classList.add('show');document.body.style.overflow='hidden'}
 function closeCo(){$('#co').classList.remove('show');document.body.style.overflow=''}
 const FIELDS=[['phone','Phone number','tel','tel','312 345 6789']];
+/* Very loose: only stops obvious garbage */
+function phoneOk(v){v=v.trim();if(!/^\+?[\d\s().\/-]+$/.test(v))return false;let d=v.replace(/\D/g,'');const intl=v[0]==='+'||d.startsWith('00');if(v[0]!=='+'&&intl)d=d.slice(2);return d.length>=(intl?8:6)&&d.length<=(intl?15:13)&&!/^(\d)\1+$/.test(d)}
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
 <div class="res"><span id="rt"></span></div>
@@ -290,6 +292,7 @@ ${FIELDS.map(([id,l,ac,ty,ph])=>`<div class="fld"><label for="${id}"><svg width=
  tick();
  $('#order').onsubmit=e=>{e.preventDefault();const bad=FIELDS.find(([id])=>!$('#'+id).value.trim());
   if(bad){$('#payerr').textContent='Please fill in: '+bad[1];$('#'+bad[0]).focus();return}
+  if(!phoneOk($('#phone').value)){$('#payerr').textContent='Please check your phone number.';$('#phone').focus();return}
   if(!window.LeadRouter){$('#payerr').textContent='Demo only: no order was sent.';return}
   const btn=$('#order .pay');btn.disabled=true;$('#payerr').textContent='';track('checkout_continue',{planId:D.sel});
   LeadRouter.send({name:localStorage.getItem('cystinorm_name')||'',phone:$('#phone').value}).then(()=>{location.href='thanks.html'}).catch(err=>{btn.disabled=false;$('#payerr').textContent=err.message==='bad_phone'?'Please check your phone number.':'Sorry, that did not go through. Please try again.'})}}
