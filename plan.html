@@ -161,7 +161,8 @@ h2{font-size:34px;line-height:1.2;margin:56px 0 20px}
 .todo{outline:2px dashed #c77700;outline-offset:-2px}.tag{display:inline-block;background:#fff3d6;color:#7a4b00;border-radius:6px;padding:2px 8px;font:600 11px 'Figtree',sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .wordmark{font-weight:700;font-size:26px;letter-spacing:-.02em}
 .ci .slot{position:absolute;inset:0;display:grid;place-items:center;color:var(--body);font-size:13px}
-.ck .fld input{width:100%}.pbtn{white-space:nowrap}@media(max-width:479px){.wordmark{font-size:20px}.dg{font-size:24px}.top .pbtn{padding:0 14px;font-size:14px}.top .pc{padding:0 12px}}.tile b{white-space:normal!important}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.demo{text-align:center;margin-top:12px;color:var(--err);font-weight:600}
+.ck .fld input{width:100%}
+.ck .fld #phone{height:58px;font-size:20px}.pbtn{white-space:nowrap}@media(max-width:479px){.wordmark{font-size:20px}.dg{font-size:24px}.top .pbtn{padding:0 14px;font-size:14px}.top .pc{padding:0 12px}}.tile b{white-space:normal!important}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.demo{text-align:center;margin-top:12px;color:var(--err);font-weight:600}
 .ck label.safe{display:flex;gap:10px;font-size:14px;line-height:1.45;margin:0 0 14px}.ck .safe input{flex:none;width:22px;height:22px}
 
 /* ---- brand theme: colour and type only ---- */
@@ -279,9 +280,9 @@ function closeCo(){$('#co').classList.remove('show');document.body.style.overflo
 const FIELDS=[['phone','Phone number','tel','tel','+39 312 345 6789']];
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
-<div class="res"><span id="rt"></span></div><div class="coupon-head" style="margin-top:12px;background:#e6f2d6;border-radius:12px;color:#315d08">✓ Personal code ${couponName} applied</div>
-<h2 class="jn">Ready to feel <em>like yourself</em> again?</h2>
-<form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><s>${f(p.n*78)}</s></div><div class="r red"><span>50% discount</span><span>−${f(p.n*39)}</span></div><hr>
+<div class="res"><span id="rt"></span></div>
+<h2 class="jn">Ready for <em>relief from cystitis?</em></h2>
+<form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><s>${f(p.n*78)}</s></div><div class="coupon-head" style="margin:0 0 14px;background:#e6f2d6;border-radius:12px;color:#315d08;text-align:center">✓ Personal code ${couponName} applied</div><div class="r red"><span>50% discount</span><span>−${f(p.n*39)}</span></div><hr>
 <div class="tt"><span>Pay on delivery</span><span><s>${f(p.n*78)}</s> ${t}</span></div><div class="sv">You save ${t} (50% off)</div>
 ${FIELDS.map(([id,l,ac,ty,ph])=>`<div class="fld"><label for="${id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${l}</label><input id="${id}" type="${ty}" autocomplete="${ac}" placeholder="${ph}" required></div>`).join('')}
 <button class="pay" type="submit">CONFIRM ORDER</button><p id="payerr" role="alert"></p>
