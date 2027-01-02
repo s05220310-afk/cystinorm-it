@@ -20,3 +20,12 @@ Dashed orange boxes and "To replace" tags on the pages mark most of these.
 ## Translation
 - Copy is in English, written for Italian women. Translate survey.html and plan.html, and set lang="it"
 
+
+## Gaps against competitor funnels (Maximus, Inner Balance)
+
+- Quiz: add real medical staff (names, qualifications, photos, their own words, consent), replacing the fictional professor
+- Quiz: say what happens after the questions
+- Sales page: "How long until I notice anything, and how long do I take it?"
+- Sales page: "Who makes this, and is it checked?"
+- Sales page: section "Is it safe for me, and what are the side effects?"
+- Sales page: explain how the formula is meant to work, including D-mannose and the bioflavonoids
