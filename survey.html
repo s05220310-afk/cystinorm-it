@@ -108,8 +108,8 @@ input:focus,button:focus-visible{outline:3px solid var(--ring);outline-offset:2p
 .stars{display:flex;gap:4px}.stars svg{display:block}
 .tt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:22px}.tt b{font-size:20px;line-height:27.5px;font-weight:700}.tt small{flex:none;font-size:15px;line-height:20px;color:var(--body)}
 .tx2{margin-top:16px;font-size:18px;line-height:29px;color:var(--body)}.ill{margin-top:12px;font-size:12px;line-height:16px;color:var(--body)}
-.ov{position:fixed;inset:0;background:#8c9094d9;display:grid;place-items:center;padding:20px;z-index:50}
-.dlg{background:#f4fbf6;border-radius:var(--rl);padding:24px;max-width:420px;width:100%}.dlg p{font-size:15px;line-height:20px;color:var(--body)}.dlg h3{font-size:26px;line-height:32.5px;font-weight:700;margin:14px 0 24px}
+.ov{position:fixed;inset:0;background:#8c9094d9;display:flex;overflow:auto;padding:20px;z-index:50;box-shadow:0 0 0 100vmax #8c9094d9}
+.dlg{margin:auto;background:#f4fbf6;border-radius:var(--rl);padding:24px;max-width:420px;width:100%}.dlg p{font-size:15px;line-height:20px;color:var(--body)}.dlg h3{font-size:26px;line-height:32.5px;font-weight:700;margin:14px 0 24px}
 .dbs{display:flex;gap:12px}.dbs button{flex:1;height:56px;border:0;border-radius:var(--r);background:var(--bg);color:var(--fg);font:700 19px 'Figtree',sans-serif;cursor:pointer}.dbs button.f{outline:3px solid var(--ring);outline-offset:2px}
 svg text{font:12px 'Figtree',sans-serif;fill:var(--body)}
 .cl{stroke-dasharray:1;stroke-dashoffset:1;animation:cd 1.5s ease-out forwards}.cl.g{animation-delay:.15s}@keyframes cd{to{stroke-dashoffset:0}}
@@ -383,8 +383,8 @@ function runLoading(){const Qs=[['finishStarted','Are you able to keep up a dail
  heads=['Analysing your responses…','Checking your answers…','Preparing your plan…','Your plan is ready'],
  lines=['Picture it: saying yes to plans without looking for the toilet first.','Sleep, plans, closeness: your plan starts with what matters to you.','Flare-ups can disrupt life at any age, whatever started them.','Your personal plan is ready, based on your answers.'];
  let p=0,last=performance.now(),paused=false,asked=0,step=-1;const el=$('#spin');
- function dlg(i){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><p>To move forward, specify</p><h3>${Qs[i][1]}</h3><div class="dbs"><button class="f" data-a="no">No</button><button data-a="yes">Yes</button></div></div>`;document.body.appendChild(o);document.body.style.overflow='hidden';
-  o.querySelectorAll('button').forEach(x=>x.onclick=()=>{track('loading_answer',{slideId:'loading',questionId:Qs[i][0],value:x.dataset.a});o.remove();document.body.style.overflow='';paused=false});o.querySelector('button').focus({preventScroll:true})}
+ function dlg(i){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><p>To move forward, specify</p><h3>${Qs[i][1]}</h3><div class="dbs"><button class="f" data-a="no">No</button><button data-a="yes">Yes</button></div></div>`;document.body.appendChild(o);document.body.style.overflow='hidden';const vv=window.visualViewport,fit=()=>{if(vv)Object.assign(o.style,{left:vv.offsetLeft+'px',top:vv.offsetTop+'px',width:vv.width+'px',height:vv.height+'px',right:'auto',bottom:'auto'})};fit();if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+  o.querySelectorAll('button').forEach(x=>x.onclick=()=>{track('loading_answer',{slideId:'loading',questionId:Qs[i][0],value:x.dataset.a});o.remove();if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}document.body.style.overflow='';paused=false});o.querySelector('button').focus({preventScroll:true})}
  function paint(){const n=Math.floor(p),k=Math.min(3,Math.floor(p/25));$('#pct').textContent=n+'%';el.setAttribute('aria-valuenow',n);$('#arc').style.strokeDasharray=p+' 100';
   el.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',p>0&&p>=i*12.5));
   $('#lc').querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',p>=(i+1)*25));
