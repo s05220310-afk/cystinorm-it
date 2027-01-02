@@ -176,16 +176,19 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 #rv .rv{background:#f4fbf6;color:var(--fg);border:0;border-radius:24px;padding:18px;margin-top:12px}#rv .rv p{color:var(--body)}#rv .rv small{color:var(--body)}#rv .rv .st{color:#0a9a45}
 /* reassurance: green */
 .gu{background:#e2f7ea}.gu p{background:#f4fbf6}
-/* product card */
-.prod{margin:24px 0 8px;background:#fff;border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 6px 18px #14261b14;padding:18px;text-align:left}
-.prod .top2{display:grid;grid-template-columns:38% 1fr;gap:14px;align-items:center}
-.prod .shot{background:var(--card);border-radius:var(--r);padding:12px 6px}.prod .shot img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain}
-.prod h3{font-size:22px;line-height:1.2;margin:0 0 8px;color:var(--fg)}.prod .top2 p{font-size:14px;line-height:1.4;color:var(--body);margin:0}
-.prod .cost{margin-top:12px;font-size:13px;color:var(--body)}.prod .cost b{display:block;font-size:34px;line-height:1.1;color:var(--fg)}
-.prod ul{list-style:none;padding:0;margin:14px 0}.prod li{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--fg)}
+/* product offer and personal coupon */
+.prod{margin:24px 0 8px;background:#fff;border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 6px 18px #14261b14;padding:16px;text-align:left}
+.prod .pop{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--green);color:#fff;border-radius:14px 14px 0 0;margin:-16px -16px 16px;padding:9px 12px;font-size:15px;font-weight:700}
+.prod .top2{display:grid;grid-template-columns:25% minmax(0,1fr) auto;gap:12px;align-items:center;background:#e9f7ee;border:1px solid #cfe8d5;border-radius:20px;padding:12px;cursor:pointer;transition:background .15s,box-shadow .15s}.prod .top2:hover{background:#e2f3e6;box-shadow:0 3px 12px #14261b12}.prod .top2:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.prod .shot{background:var(--card);border-radius:14px;padding:5px;display:grid;place-items:center}.prod .shot img{display:block;width:100%;height:auto;max-height:112px;object-fit:contain}
+.prod h3{font-size:21px;line-height:1.2;margin:0 0 6px;color:var(--fg)}.prod .cost-note{font-size:12px;color:var(--body);line-height:1.3}.prod .cost{font-size:13px;color:var(--body);line-height:1.3}.prod .cost b{display:block;font-size:32px;line-height:1.05;color:var(--fg)}
+.prod .off{display:inline-block;margin:0 0 7px;padding:3px 9px;border-radius:999px;background:#fff1a8;color:var(--fg);font-weight:800;font-size:12px}.prod .cost s{display:block;font-size:17px;color:#c62828;line-height:1.15}
+.coupon{background:#e6f2d6;border:1px solid #c9e1a8;border-radius:18px;margin:0 0 16px;overflow:hidden}.coupon-head{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 10px;font-weight:700;font-size:16px}.coupon-head svg{flex:none}.coupon-body{border-top:1px solid #c9e1a8;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}.coupon-code{background:#fff;border:1.5px solid #65a900;border-radius:13px;padding:11px 12px;display:flex;align-items:center;gap:9px;min-width:0;font-size:15px;font-weight:600;letter-spacing:.02em}.coupon-code svg{flex:none;color:#65a900}.coupon-time{background:#f4f8ed;border-radius:12px;padding:7px 9px;text-align:center;min-width:76px}.coupon-time b{display:block;color:#559b00;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.coupon-time small{font-size:10px;color:var(--body)}
+.pack-options{display:grid;grid-template-columns:1fr;gap:9px;margin:16px 0}.pack{position:relative;text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:15px;padding:13px 12px;min-width:0;color:var(--fg);font:inherit}.pack.selected{border:2px solid var(--green);background:#f8fcf7;padding:12.5px 11.5px}.pack .pack-radio{display:inline-block;width:17px;height:17px;border:2px solid #cbd8ce;border-radius:50%;vertical-align:-3px;margin-right:6px}.pack.selected .pack-radio{border:5px solid var(--green)}.pack strong{font-size:15px}.pack .pack-price{display:block;font-size:23px;font-weight:700;line-height:1.2;margin-top:8px}.pack s{display:block;color:#c62828;font-size:13px}.pack small{display:block;color:var(--body);font-size:12px;margin-top:2px}.pack .pack-pop{position:absolute;top:-10px;right:8px;background:var(--green);color:white;border-radius:999px;padding:2px 7px;font-size:9px;font-weight:700}
+.prod ul{list-style:none;padding:0;margin:14px 0}.prod li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--fg)}
 .prod li::before{content:"✓";color:var(--green);font-weight:800}
 .prod details{margin-top:14px;font-size:14px;line-height:1.5;color:var(--body)}.prod summary{cursor:pointer;font-weight:700;color:var(--fg);text-align:center}
-.prod .off{display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:#fff1a8;color:var(--fg);font-weight:800;font-size:12px}.prod .cost s{font-size:19px;color:var(--muted)}
+@media(max-width:390px){.prod .top2{grid-template-columns:23% minmax(0,1fr) auto;gap:8px}.prod .shot img{max-height:92px}.prod h3{font-size:18px}.prod .cost b{font-size:27px}.coupon-code{font-size:13px;padding:10px 8px}.coupon-time{min-width:66px}.pack{padding:11px 9px}.pack.selected{padding:10.5px 8.5px}}
 /* calmer comparison overlays; white checkout to match the other pages */
 .ci::after{background:linear-gradient(to top,#a50f22a6,transparent 38%)}.cc.g .ci::after{background:linear-gradient(to top,#0fa34aa6,transparent 38%)}
 .top,.co,.ck .fld input{background:#fff}.ck{background:#fff;border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 6px 18px #14261b14}.ck .tt s{font-size:16px;font-weight:400;color:var(--muted);margin-right:4px}
@@ -214,7 +217,7 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 <div class="hic"><svg width="48" height="48" viewBox="0 0 24 24"><path fill="#e8112d" d="M12 21s-7.8-4.8-9.9-9.6C.6 8 2.5 3.8 6.5 3.8c2 0 3.7 1 5.5 3.1 1.8-2.1 3.5-3.1 5.5-3.1 4 0 5.9 4.2 4.4 7.6C19.800 16.200 12 21 12 21z"/></svg></div><h2>Women love feeling free again</h2><p class="sub2">What customers say about Cystinorm</p><div id="rv"></div><p class="dsl" style="margin-top:16px">* Individual results vary.</p>
 <div id="b2"></div>
 <div class="gu"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Our guarantee</h3><p>You have 14 days from delivery to request a return. Bottles must be unopened and sealed. Return postage is paid by the customer. To arrange a return, email <a href="mailto:info@cystinorm.com" style="color:inherit">info@cystinorm.com</a></p></div>
-<footer class="foot"><div class="lk"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a></div><p>Cystinorm is a food supplement (integratore alimentare). It is not a medicine and does not diagnose, treat or cure any disease. It does not replace a varied diet, a healthy lifestyle or medical care. Do not exceed the recommended daily dose. If you are pregnant, breastfeeding or taking medicines, ask a doctor or pharmacist first. With fever, back pain or blood in your urine, see a doctor straight away.</p><p style="margin-top:24px" class="todo">Seller's legal name, address, VAT number and contact details</p></footer>
+<footer class="foot"><div class="lk"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a></div><p>Cystinorm is a food supplement (integratore alimentare). It is not a medicine and does not diagnose, treat or cure any disease. It does not replace a varied diet, a healthy lifestyle or medical care. Do not exceed the recommended daily dose. If you are pregnant, breastfeeding or taking medicines, ask a doctor or pharmacist first. With fever, back pain or blood in your urine, see a doctor straight away.</p></footer>
 </main>
 <div class="mob"><div class="row"><span id="mn"></span><span id="mp"></span></div><button class="big" data-go>GET MY PLAN</button></div>
 
@@ -226,9 +229,10 @@ em,.cl h2.jn em{background:none;-webkit-text-fill-color:currentColor;color:#0a9a
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 /* EVENTS: replace with your new pixel structure */
 function track(n,p={}){(window.dataLayer=window.dataLayer||[]).push({event:n,...p});console.log('[event]',n,p)}
-const P=[{id:'b1',name:'1 BOTTLE',n:1,days:10,pop:0},{id:'b3',name:'3 BOTTLES',n:3,days:30,pop:1},{id:'b6',name:'6 BOTTLES',n:6,days:60,pop:0}];
-/* Price per bottle in euro. No multi-bottle discount until the seller confirms one. */
+const P=[{id:'b1',name:'1 BOTTLE',n:1,days:10,pop:1}];
+/* Single bottle offer. */
 const PRICE=39,D={sel:'b1'},f=n=>'€'+n.toFixed(2);
+const couponName=(()=>{const raw=(localStorage.getItem('cystinorm_name')||'').trim().split(/\s+/)[0]||'Firstname';const first=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'');const month=new Intl.DateTimeFormat('en',{month:'long'}).format(new Date());return (first?first[0].toUpperCase()+first.slice(1).toLowerCase():'Firstname')+'_'+month+new Date().getFullYear()})();
 const priceFor=p=>p.n*PRICE,daily=p=>priceFor(p)/p.days;
 const seg=localStorage.getItem('cystinorm_segment')||'recurrent';
 let goal='Plans without worry';try{const s=JSON.parse(sessionStorage.getItem('cystinorm:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={closeness:'Comfort with intimacy',sleep:'Restful nights',events:'Carefree holidays',work:'Easier days',triggers:'Knowing my triggers',freedom:'A free mind'};goal=m[i[0]]||goal}}catch(e){}
@@ -236,24 +240,26 @@ function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Cystitis Reli
 
 <div class="tiles"><div class="tile"><i style="background:#e9f7ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8112d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Main pattern</span><b>${seg==='intimacy'?'After intimacy':'Keeps returning'}</b></div></div><div class="tile"><i style="background:#e2f7ea"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0fa34a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#0fa34a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
 <section class="prod" aria-label="Cystinorm food supplement">
-<span class="pop">SPECIAL DISCOUNT OFFER</span>
-<div class="top2"><div class="shot"><img src="images/cy-bottle-hand.jpg" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><div class="cost"><span class="off">50% OFF</span><s>€78</s><b>€39</b>a bottle, plus delivery</div></div></div>
+<span class="pop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.15l-5.63 2.95 1.08-6.27L2.9 9.4l6.3-.9z"/></svg> MOST POPULAR</span>
+<div class="coupon"><div class="coupon-head"><svg width="27" height="27" viewBox="0 0 24 24" fill="#65a900" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 1.4-.6H19a2 2 0 0 1 2 2v7a2 2 0 0 1-.4 1.6ZM16.5 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>Your personal promo code is applied!</div><div class="coupon-body"><div class="coupon-code"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7 12 3.2 3.2L17 8.5" stroke="#fff"/></svg><span>${couponName}</span></div><div class="coupon-time"><b class="coupon-clock">10:00</b><small>MIN : SEC</small></div></div></div>
+<div class="top2" role="button" tabindex="0" aria-label="Choose Cystinorm for €39 and continue to checkout" data-prod-card><div class="shot"><img src="images/cy-bottle.png" alt="Cystinorm bottle, 30 capsules"></div><div><h3>Cystinorm</h3><span class="off">50% OFF</span><p class="cost-note">30 capsules</p></div><div class="cost"><s>€78</s><b>€39</b>a bottle</div></div>
 <ul><li><span><strong>Pay nothing today:</strong> cash only when it arrives</span></li><li><span><strong>No subscription:</strong> one order, no repeat charges</span></li><li><span><strong>Plain box,</strong> nothing on the outside</span></li></ul>
 <button class="big" type="button" data-co>GET MY PLAN</button>
 <details><summary>Product information</summary><p>In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg.</p><p>Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems.</p></details>
 </section></div>`}
 $('#b1').outerHTML=block('plan-first');$('#b2').outerHTML=block('plan-second');
 const sel=()=>P.find(p=>p.id===D.sel);
-function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);e.classList.toggle('sel',p.id===D.sel);const dd=daily(p).toFixed(2).split('.');e.querySelector('.np').textContent=f(priceFor(p));e.querySelector('.pv b').textContent=dd[0];e.querySelector('.ce').textContent=dd[1]});
+function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);if(!p)return;e.classList.toggle('sel',p.id===D.sel);const dd=daily(p).toFixed(2).split('.');e.querySelector('.np').textContent=f(priceFor(p));e.querySelector('.pv b').textContent=dd[0];e.querySelector('.ce').textContent=dd[1]});
  const p=sel();
  $$('.dsc').forEach(e=>e.innerHTML=`${p.n} ${p.n>1?'bottles':'bottle'} of 30 capsules, ${p.days} days at 3 capsules a day. ${f(priceFor(p))} plus delivery <span class="tag">cost to add</span>. One-off order, no subscription. You pay the courier in cash.`);
- $('#mn').textContent=p.name;$('#mp').textContent=f(priceFor(p))}
-document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel=pl.dataset.id;paint()}
+ $('#mn').textContent=p.name;$('#mp').textContent=f(priceFor(p));$$('.coupon-clock').forEach(e=>e.textContent=document.querySelector('#hd')?.textContent||'10:00')}
+document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel='b1';paint()}
  if(e.target.closest('[data-go]'))$('#plan-first').scrollIntoView({behavior:'smooth'});
- if(e.target.closest('[data-co]'))openCo()});
+ if(e.target.closest('[data-co]')||e.target.closest('[data-prod-card]'))openCo()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-prod-card]')){e.preventDefault();openCo()}});
 /* Countdown resets to ten minutes on every page refresh. */
 let end=Date.now()+600000;
-function tick(){const left=Math.max(0,end-Date.now());const m=String(Math.floor(left/60000)).padStart(2,'0'),s=String(Math.floor(left/1000)%60).padStart(2,'0');const el=$('#hd');if(el)el.textContent=m+':'+s;$$('.ss').forEach(e=>e.textContent=s);const r=$('#rt');if(r)r.textContent='Offer Expires In: '+m+':'+s}
+function tick(){const left=Math.max(0,end-Date.now());const m=String(Math.floor(left/60000)).padStart(2,'0'),s=String(Math.floor(left/1000)%60).padStart(2,'0');const el=$('#hd');if(el)el.textContent=m+':'+s;$$('.ss').forEach(e=>e.textContent=s);$$('.coupon-clock').forEach(e=>e.textContent=m+':'+s);const r=$('#rt');if(r)r.textContent='Offer Expires In: '+m+':'+s}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 /* FAQ */
 const FQ=[["Is this just another supplement that does nothing?","Check what is in it before you decide. In 3 capsules a day: D-mannose 600 mg, cranberry berry extract 300 mg, uva ursi leaf extract 300 mg, punarnava leaf powder 120 mg, bioflavonoid complex 90 mg. Contains uva ursi: do not take it if you are pregnant or breastfeeding, or have kidney problems. Cystinorm is a food supplement, so results differ from woman to woman and no outcome is promised."],["What will it really cost me?","€39 a bottle. One bottle lasts 10 days at 3 capsules a day, so a month is 3 bottles, €117, plus delivery. <span class='tag'>To confirm</span>"],["Can I take it with my medicines?","Ask your pharmacist or doctor first and show them the ingredient list, especially if you are pregnant, breastfeeding or on any treatment."],["How does cash on delivery work?","You leave your details, someone calls to confirm your order, the price and your address, and you pay the courier when the parcel arrives. <span class='tag'>To confirm</span> who calls, when, and how the parcel is packed."],["Can I use it instead of antibiotics?","No. An infection needs a doctor. Cystinorm is not a treatment, and you should never stop a prescribed medicine for it."]];
@@ -273,7 +279,7 @@ function closeCo(){$('#co').classList.remove('show');document.body.style.overflo
 const FIELDS=[['phone','Phone number','tel','tel','+39 312 345 6789']];
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
-<div class="res"><span id="rt"></span></div>
+<div class="res"><span id="rt"></span></div><div class="coupon-head" style="margin-top:12px;background:#e6f2d6;border-radius:12px;color:#315d08">✓ Personal code ${couponName} applied</div>
 <h2 class="jn">Ready to feel <em>like yourself</em> again?</h2>
 <form class="ck" id="order" novalidate><div class="r"><span>${p.n} × Cystinorm, 30 capsules</span><s>${f(p.n*78)}</s></div><div class="r red"><span>50% discount</span><span>−${f(p.n*39)}</span></div><hr>
 <div class="tt"><span>Pay on delivery</span><span><s>${f(p.n*78)}</s> ${t}</span></div><div class="sv">You save ${t} (50% off)</div>
