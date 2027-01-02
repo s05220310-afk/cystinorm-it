@@ -277,7 +277,7 @@ $('#rv').innerHTML=RV.map(([h,t,n,c])=>`<div class="rv"><i>${n[0]}<img src="imag
 /* Checkout overlay: cash on delivery */
 function openCo(){track('checkout_start',{planId:D.sel});co();$('#co').classList.add('show');document.body.style.overflow='hidden'}
 function closeCo(){$('#co').classList.remove('show');document.body.style.overflow=''}
-const FIELDS=[['phone','Phone number','tel','tel','+39 312 345 6789']];
+const FIELDS=[['phone','Phone number','tel','tel','312 345 6789']];
 function co(){const p=sel(),t=f(priceFor(p));
  $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx">✕</button></div><span class="wordmark" style="display:block;text-align:center">Cystinorm</span>
 <div class="res"><span id="rt"></span></div>
